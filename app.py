@@ -1,57 +1,81 @@
+```python
 import streamlit as st
-import joblib
-import zipfile
 import os
 import io
+import zipfile
+import joblib
 
 # Project directory
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ZIP model path
-zip_path = os.path.join(BASE_DIR, "loginwatch_iam_model.zip")
+ZIP_PATH = os.path.join(BASE_DIR, "loginwatch_iam_model.zip")
 
-# Load model directly from ZIP
+st.set_page_config(
+    page_title="LoginWatch Anomaly Detection",
+    page_icon="🔐",
+    layout="centered"
+)
+
+st.title("🔐 Login Activity Prediction")
+
+# Check ZIP file
+if not os.path.exists(ZIP_PATH):
+    st.error("Model ZIP file not found!")
+    st.write("Expected location:", ZIP_PATH)
+    st.stop()
+
+
 @st.cache_resource
 def load_model():
-    with zipfile.ZipFile(zip_path, "r") as z:
+
+    with zipfile.ZipFile(ZIP_PATH, "r") as z:
+
         files = [
             f for f in z.namelist()
             if not f.endswith("/")
         ]
 
-        st.write("Files found inside ZIP:", files)
-
         model_files = [
             f for f in files
-            if f.lower().endswith((".pkl", ".joblib", ".sav"))
+            if f.lower().endswith(
+                (".pkl", ".joblib", ".sav")
+            )
         ]
 
         if len(model_files) == 0:
             raise FileNotFoundError(
-                "No model file found inside ZIP. "
-                f"Files available: {files}"
+                f"No model found inside ZIP. Files: {files}"
             )
 
         if len(model_files) > 1:
             raise ValueError(
-                f"Multiple model files found: {model_files}. "
-                "Please identify the correct model."
+                f"Multiple model files found: {model_files}"
             )
 
         model_data = z.read(model_files[0])
-        return joblib.load(io.BytesIO(model_data))
+
+        model = joblib.load(io.BytesIO(model_data))
+
+        return model
 
 
-st.title("Login Activity Prediction")
-
+# Load model
 try:
     model = load_model()
+
     st.success("Model loaded successfully!")
 
 except Exception as e:
-    st.error(f"Model loading failed: {e}")
+    st.error("Model loading failed.")
+    st.exception(e)
     st.stop()
+
 
 st.write("Enter the required details below.")
 
-st.info("Model is ready. Prediction input fields will be configured next.")
+st.info(
+    "Model is ready. Prediction input fields "
+    "will be configured next."
+)
+```
