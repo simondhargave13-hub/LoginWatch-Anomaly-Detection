@@ -1,4 +1,4 @@
-```python
+
 import streamlit as st
 import os
 import io
@@ -78,4 +78,4 @@ st.info(
     "Model is ready. Prediction input fields "
     "will be configured next."
 )
-```
+
