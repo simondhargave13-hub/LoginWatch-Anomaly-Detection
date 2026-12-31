@@ -9,7 +9,10 @@ import zipfile
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ZIP model path
-ZIP_PATH = os.path.join(BASE_DIR, "loginwatch_iam_model.pkl.zip")
+#ZIP_PATH = os.path.join(BASE_DIR, "loginwatch_iam_model.pkl.zip")
+# Instead of just listing all files, filter the list
+model_files = [f for f in all_found_files if f.endswith('.pkl') and not f.startswith('__MACOSX')]
+
 
 st.set_page_config(
     page_title="LoginWatch Anomaly Detection",
