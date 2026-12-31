@@ -9,7 +9,7 @@ import zipfile
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ZIP model path
-ZIP_PATH = os.path.join(BASE_DIR, "loginwatch_iam_model.zip")
+ZIP_PATH = os.path.join(BASE_DIR, "loginwatch_iam_model.pkl.zip")
 
 st.set_page_config(
     page_title="LoginWatch Anomaly Detection",
